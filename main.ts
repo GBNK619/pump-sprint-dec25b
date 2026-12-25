@@ -58,7 +58,7 @@ const CFG = {
   // Exits, on the real-reserve price ratio defined above.
   takeProfitRatio: 1.14,
   trailArmRatio: 1.08,
-  trailGiveback: 0.95, // exit if ratio falls to 94% of its peak once armed
+  trailGiveback: 0.95, // exit if ratio falls to 95% of its peak once armed
   stopRatio: 0.92,
   timeStopSlots: 3_000, // exit a position that has not worked by then...
   timeStopMaxRatio: 1.03, // ...unless it is clearly working
@@ -148,10 +148,14 @@ function bookFor(mint: string, slot: number): MintBook {
   return b;
 }
 
-/** Price ratio since entry from REAL quote reserves only (see header). */
+/** Price ratio since entry from REAL quote reserves only (see header).
+ *  VIRTUAL_QUOTE_OFFSET_SOL is the curve identity virtual = real + 30 SOL;
+ *  it is a constant of the curve, never a read of the virtual reserve fields. */
+const VIRTUAL_QUOTE_OFFSET_SOL = 30;
+
 function priceRatio(realNowSol: number, realAtEntrySol: number): number {
-  const now = 30 + realNowSol;
-  const entry = 30 + realAtEntrySol;
+  const now = VIRTUAL_QUOTE_OFFSET_SOL + realNowSol;
+  const entry = VIRTUAL_QUOTE_OFFSET_SOL + realAtEntrySol;
   return (now / entry) * (now / entry);
 }
 

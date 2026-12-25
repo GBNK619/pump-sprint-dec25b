@@ -106,3 +106,18 @@ recycling into fresh mints.
 - If the final window is quiet, relaxation tiers trade weaker setups at
   minimum size; that is a deliberate trade of expected PnL for guardrail
   eligibility.
+
+Validated locally before submission.
+
+## Revision note (25 Dec 2026)
+
+Dev replay result: **-0.0396 SOL**, guardrails met. A small revision pass
+kept the strategy, thresholds, and real-quote-only rule unchanged: the
+`trailGiveback` comment now correctly reads 95% (matching its 0.95 value),
+and the curve identity offset in `priceRatio` is named
+`VIRTUAL_QUOTE_OFFSET_SOL` to make clear it is a constant of the curve, not
+a read of the virtual reserve fields. A synthetic hello/batch/done smoke
+(create + 24 buys on ~7.9 SOL real reserves) produced the identical reply
+before and after each edit: one 0.045 SOL buy, then an empty reply, exit 0.
+Still deterministic, paper-only, and free of clock, randomness, network,
+and keys.
